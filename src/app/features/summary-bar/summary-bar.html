@@ -1,0 +1,9 @@
+<section class="summary panel" aria-live="polite">
+  <div><span class="label">Profil</span> <strong>{{ profileLabel() }}</strong></div>
+  <div>
+    <span class="label">Spełnia warunki</span>
+    <strong>{{ state.passing().length }} / {{ state.ranking().length }}</strong>
+  </div>
+  <div><span class="label">Lider</span> <strong>{{ leader()?.name ?? '—' }}</strong></div>
+  <button type="button" (click)="state.reset()">Reset</button>
+</section>

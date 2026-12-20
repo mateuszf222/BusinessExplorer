@@ -1,0 +1,53 @@
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --border: #d9dde3;
+  --text: #1d2430;
+  --text-muted: #5b6573;
+  --accent: #1f6f8b;
+  --danger: #b42318;
+  --rejected: #c9ced6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+}
+
+/* Wspólny wygląd paneli dashboardu */
+.panel {
+  height: 100%;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.panel .question {
+  margin: 2px 0 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.panel .placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+}

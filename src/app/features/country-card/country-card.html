@@ -1,5 +1,70 @@
 <section class="panel">
   <h2>Karta kraju</h2>
   <p class="question">Jak wygląda profil wybranego kraju na tle mediany UE?</p>
-  <svg #chart class="chart" role="img" aria-label="Karta kraju"></svg>
+
+  @if (shown(); as country) {
+    <div class="title">
+      <h3>{{ country.name }}</h3>
+      @if (country.rank != null) {
+        <span class="badge">#{{ country.rank }} · {{ (country.score ?? 0) * 100 | number: '1.0-0' }}/100</span>
+      } @else {
+        <span class="badge rejected">odrzucony</span>
+      }
+    </div>
+    @if (isDefault()) {
+      <p class="hint">Lider rankingu. Kliknij kraj na mapie, w rankingu lub na wykresie, aby zobaczyć inny.</p>
+    }
+    <p class="explanation">{{ explanation() }}</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Kryterium</th>
+          <th>Wartość</th>
+          <th>Ocena 0–100 <span class="median-key"></span> mediana UE</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.c.id) {
+          <tr [class.inactive]="row.weightShare === 0">
+            <td>
+              {{ row.c.label }}
+              @if (row.weightShare > 0) {
+                <small>waga {{ row.weightShare * 100 | number: '1.0-0' }}%</small>
+              }
+            </td>
+            <td class="value">
+              {{ row.value }}
+              @if (row.flag) {
+                <small class="flag" [title]="row.flag">{{ row.flag }}</small>
+              }
+            </td>
+            <td>
+              @if (row.score != null) {
+                <div class="bar" [attr.aria-label]="row.score + ' na 100'">
+                  <div class="fill" [style.width.%]="row.score" [style.background]="row.color"></div>
+                  @if (row.median != null) {
+                    <div class="median" [style.left.%]="row.median"></div>
+                  }
+                  <span class="bar-value">{{ row.score }}</span>
+                </div>
+              } @else {
+                <span class="missing">brak danych</span>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    @for (c of infoCriteria(); track c.id) {
+      <p class="info">
+        {{ c.label }}: <strong>{{ formatValue(record()?.values?.[c.id], c) }}</strong>
+        <small>(tylko informacyjnie – nie jest rzeczywistym obciążeniem firmy, por. EATR)</small>
+      </p>
+    }
+    <p class="hint">Ocena 100 = najlepsza wartość w UE27 dla danego kierunku preferencji, 0 = najgorsza. Wyszarzone: waga 0.</p>
+  } @else {
+    <p class="placeholder">Brak krajów w rankingu.</p>
+  }
 </section>

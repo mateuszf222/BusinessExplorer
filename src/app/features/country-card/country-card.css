@@ -1,0 +1,115 @@
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.78rem;
+}
+
+.badge.rejected {
+  background: var(--danger);
+}
+
+.hint,
+.info small,
+td small {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.explanation {
+  margin: 6px 0 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+td,
+th {
+  padding: 3px 4px;
+  border-bottom: 1px solid #eef0f3;
+  vertical-align: middle;
+}
+
+td small {
+  display: block;
+}
+
+tr.inactive {
+  opacity: 0.45;
+}
+
+.value {
+  white-space: nowrap;
+}
+
+.flag {
+  color: #b45309;
+}
+
+.bar {
+  position: relative;
+  width: 100%;
+  min-width: 90px;
+  height: 12px;
+  background: #f1f3f6;
+  border-radius: 2px;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.median,
+.median-key {
+  position: absolute;
+  top: -2px;
+  width: 2px;
+  height: 16px;
+  background: #111827;
+}
+
+.median-key {
+  position: static;
+  display: inline-block;
+  height: 10px;
+  vertical-align: -1px;
+}
+
+.bar-value {
+  position: absolute;
+  right: 2px;
+  top: -1px;
+  font-size: 0.7rem;
+}
+
+.missing {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.info {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+}

@@ -62,6 +62,8 @@ export interface ScoredCountry {
   rank: number | null;
   /** Wkład kryteriów w wynik: w_i · s_i / Σw. */
   contributions: Record<string, number>;
+  /** Wartości znormalizowane 0–1 (1 = najlepszy w UE27) dla kryteriów rankingu. */
+  normalized: Record<string, number | null>;
   /** true, gdy część kryteriów rankingu nie ma wartości. */
   incomplete: boolean;
 }

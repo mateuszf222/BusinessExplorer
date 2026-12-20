@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { isTestData } from './core/data-loader';
 import { DecisionState } from './core/decision-state';
 import { ChoroplethMap } from './features/choropleth-map/choropleth-map';
 import { Controls } from './features/controls/controls';
@@ -16,6 +17,7 @@ import { TradeoffScatter } from './features/tradeoff-scatter/tradeoff-scatter';
 })
 export class App {
   protected readonly state = inject(DecisionState);
+  protected readonly testData = isTestData();
 
   constructor() {
     this.state.init();

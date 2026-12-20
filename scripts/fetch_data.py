@@ -25,6 +25,7 @@ import csv
 import datetime as dt
 import io
 import json
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -268,6 +269,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--offline", action="store_true", help="użyj plików z data_raw/ zamiast pobierać")
     args = parser.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")  # konsola Windows domyślnie cp1250
 
     RAW.mkdir(exist_ok=True)
     (OUT_DATA / "test").mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,63 @@
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+
+.chart-wrap {
+  position: relative;
+}
+
+.note {
+  margin: 6px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+:host ::ng-deep .row {
+  cursor: pointer;
+}
+
+:host ::ng-deep .row-bg {
+  fill: transparent;
+}
+
+:host ::ng-deep .row.hovered .row-bg {
+  fill: #eef2f7;
+}
+
+:host ::ng-deep .row.focused .row-bg {
+  fill: #dbe7f3;
+}
+
+:host ::ng-deep .row.focused .label {
+  font-weight: 700;
+}
+
+:host ::ng-deep .label,
+:host ::ng-deep .score {
+  font-size: 11px;
+  fill: var(--text);
+}
+
+:host ::ng-deep .axis text {
+  font-size: 10px;
+  fill: var(--text-muted);
+}
+
+:host ::ng-deep .axis line {
+  stroke: #e5e7eb;
+}

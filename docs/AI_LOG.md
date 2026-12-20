@@ -31,3 +31,20 @@ Układ wpisu: autor | narzędzie / skill | rzeczywisty prompt | cel | rezultat |
 - **Rezultat:** gałąź `chore/scaffold`, tag `v0.0-dane`. Logika rankingu, filtrów i wykresów celowo NIE jest zaimplementowana (TODO dla osób A/B/C).
 - **Weryfikacja:** AI wybrało Angular 21 zamiast 22, bo Angular 22 wymaga Node ≥ 24.15 – sprawdzone przez `npm view @angular/core engines`. `npm run build` i `npm test` przechodzą. TODO – przegląd kodu przez zespół.
 - **Wkład własny:** TODO
+
+## 4. Pobranie i przetworzenie danych
+
+- **Autor:** mateuszf222
+- **Narzędzie:** Claude Code, Claude Opus 5.5
+- **Prompt:** „Zrób dalej” (kontynuacja: skrypt `scripts/fetch_data.py` zaproponowany w poprzednim kroku).
+- **Cel:** pobranie rzeczywistych danych z API Eurostatu, OECD i GISCO, ujednolicenie do `public/data/indicators.json`, uzupełnienie SOURCES.md.
+- **Rezultat:** 14 wskaźników z 6 grup dla 27 państw UE, GeoJSON 37 państw, kopia testowa z brakami.
+- **Weryfikacja przez AI w trakcie:**
+  - kody zbiorów i wymiary sprawdzone w katalogu Eurostatu (TOC) i odpowiedziach API przed napisaniem filtrów; skrypt przerywa działanie, gdy filtr zwraca więcej niż jedną kategorię,
+  - World Bank LPI 2023 odrzucony: API zwróciło `null` dla Polski i wielokrotnie przekroczyło limit czasu – zastąpiony `isoc_e_dii` (Eurostat),
+  - flaga OECD „A” (normal value) błędnie trafiała do `flags` – poprawione,
+  - ustawowy CIT miał rok 2026 przy EATR 2025 – rok CIT ustalony na 2025 dla porównywalności,
+  - wartości porównane z wiedzą ogólną (PL CIT 19%, HU 9%, BG 10%; najwyższe koszty pracy DK/LU/IE),
+  - kody krajów zgodne z mapą – 27/27 połączeń.
+- **TODO (zespół):** ręcznie porównać 2–3 wartości z Eurostat Data Browser i opisać to tutaj jako własną weryfikację.
+- **Wkład własny:** TODO

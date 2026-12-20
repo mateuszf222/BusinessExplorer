@@ -2,3 +2,5 @@
 *.ico binary
 *.png binary
 *.jpg binary
+# Surowe odpowiedzi API przechowujemy bez zmian (bajt w bajt)
+data_raw/** -text

@@ -26,6 +26,8 @@ export interface CountryRecord {
   geo: string;
   name: string;
   values: Record<string, number | null>;
+  /** Flagi Eurostatu/OECD, np. "p" – wstępne, "e" – szacunek, "b" – przerwa w szeregu. */
+  flags?: Record<string, string>;
 }
 
 export interface Threshold {

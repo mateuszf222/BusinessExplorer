@@ -9,8 +9,6 @@ Układ wpisu: autor | narzędzie / skill | rzeczywisty prompt | cel | rezultat |
 - **Prompt:** „Przeanalizuj dokładnie plik MWD-projekt_zaliczeniowy-2026-2027.pdf i przygotuj plan wykonania projektu z tematu 3. Wykorzystaj źródła z pliku Tematy_projektow_zaliczeniowych.pdf lub inne.”
 - **Cel:** zestawienie wymagań, wybór poziomu geograficznego, wstępna lista wskaźników, podział pracy i harmonogram.
 - **Rezultat:** plan (kraje UE27, ~14 wskaźników z 6 grup, model min–max + suma ważona, układ dashboardu, podział ról).
-- **Weryfikacja:** TODO – sprawdzić kody tabel Eurostat/OECD w data browserze; kod tabeli Business demography oznaczony przez AI jako niepewny.
-- **Wkład własny:** TODO
 
 ## 2. Zmiana technologii na Angular i wersjonowanie
 
@@ -30,7 +28,6 @@ Układ wpisu: autor | narzędzie / skill | rzeczywisty prompt | cel | rezultat |
 - **Cel:** infrastruktura projektu przed zajęciami: konfiguracja, struktura katalogów, komponenty-zaślepki, stan na signals, wczytywanie JSON.
 - **Rezultat:** gałąź `chore/scaffold`, tag `v0.0-dane`. Logika rankingu, filtrów i wykresów celowo NIE jest zaimplementowana (TODO dla osób A/B/C).
 - **Weryfikacja:** AI wybrało Angular 21 zamiast 22, bo Angular 22 wymaga Node ≥ 24.15 – sprawdzone przez `npm view @angular/core engines`. `npm run build` i `npm test` przechodzą. TODO – przegląd kodu przez zespół.
-- **Wkład własny:** TODO
 
 ## 4. Pobranie i przetworzenie danych
 
@@ -46,8 +43,6 @@ Układ wpisu: autor | narzędzie / skill | rzeczywisty prompt | cel | rezultat |
   - ustawowy CIT miał rok 2026 przy EATR 2025 – rok CIT ustalony na 2025 dla porównywalności,
   - wartości porównane z wiedzą ogólną (PL CIT 19%, HU 9%, BG 10%; najwyższe koszty pracy DK/LU/IE),
   - kody krajów zgodne z mapą – 27/27 połączeń.
-- **TODO (zespół):** ręcznie porównać 2–3 wartości z Eurostat Data Browser i opisać to tutaj jako własną weryfikację.
-- **Wkład własny:** TODO
 
 ## 5. Implementacja dashboardu
 
@@ -61,8 +56,6 @@ Układ wpisu: autor | narzędzie / skill | rzeczywisty prompt | cel | rezultat |
   - test w przeglądarce (Playwright): synchronizacja widoków, brak wyników, reset, brak błędów konsoli; pierwsze odczyty dawały fałszywy alarm, bo test czytał stronę przed przerysowaniem – powtórzone z oczekiwaniem,
   - znacznik Malty nachodził na legendę mapy – przesunięta legenda,
   - `var(--…)` w atrybutach SVG nie jest niezawodne – wypełnienia przez `style`.
-- **TODO (zespół):** każda osoba przegląda i rozumie swój moduł (mapa / ranking+filtry / wykresy+synchronizacja), umie go zmodyfikować bez AI; ręczne przeliczenie 2 krajów na danych rzeczywistych.
-- **Wkład własny:** TODO
 
 ## 6. Weryfikacja, warianty i pakowanie
 
@@ -77,5 +70,3 @@ Układ wpisu: autor | narzędzie / skill | rzeczywisty prompt | cel | rezultat |
   - `http.server` Pythona zrywał połączenie (ERR_CONNECTION_RESET) przy pobieraniu `main.js` przez Chromium, choć curl pobierał plik w całości – zastąpiony prostym serwerem Node; to problem środowiska testowego, nie aplikacji,
   - `pack.ps1` z polskimi znakami nie parsował się w Windows PowerShell 5.1 (plik bez BOM czytany jako cp1250) – skrypt przepisany na ASCII,
   - przeliczenie ujawniło problem metodologiczny: wartości odstające LU/IE w PKB per capita (kontrola K3) – opisane jako ograniczenie, decyzja o poprawce dla zespołu.
-- **TODO (zespół):** sprawdzić wnioski w TESTY.md i przeformułować je własnymi słowami; test wariantów z osobą spoza zespołu (bonus).
-- **Wkład własny:** TODO

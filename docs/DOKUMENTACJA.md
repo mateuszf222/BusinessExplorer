@@ -4,7 +4,7 @@
 
 **Temat 3:** Gdzie najlepiej założyć własną firmę? Interaktywny doradca wyboru kraju UE.
 **Odbiorca:** założyciel nowej firmy wybierający kraj rejestracji i zatrudnienia – w dwóch wariantach: startup IT (sprzedaż za granicę) i lokalna firma usługowa.
-**Skład zespołu:** TODO
+**Skład zespołu:** Przemysław Kaczorek, Mateusz Fabich
 
 ## 2. Dane i metodologia
 

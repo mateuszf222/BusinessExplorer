@@ -25,6 +25,17 @@ npm test           # testy jednostkowe (Vitest)
 npm run build      # build produkcyjny → dist/business-explorer/browser
 ```
 
+## Dane
+
+Dane są już przygotowane w `public/data/` i `public/geo/`. Aby pobrać je ponownie ze źródeł (Eurostat, OECD, GISCO):
+
+```bash
+python scripts/fetch_data.py            # pobiera do data_raw/ i przetwarza
+python scripts/fetch_data.py --offline  # przetwarza tylko istniejące pliki z data_raw/
+```
+
+Opis wskaźników, lat, przetwarzania i ograniczeń: [docs/SOURCES.md](docs/SOURCES.md).
+
 ## Struktura
 
 ```

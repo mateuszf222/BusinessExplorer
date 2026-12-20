@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, computed, inject } from '@angular/core';
+import { Component, ElementRef, afterRenderEffect, computed, inject, signal, viewChild } from '@angular/core';
 import * as d3 from 'd3';
 import { criterionColor } from '../../core/colors';
 import { DecisionState } from '../../core/decision-state';
@@ -37,6 +37,13 @@ interface CardRow {
 export class CountryCard {
   protected readonly state = inject(DecisionState);
   protected readonly formatValue = formatValue;
+  /** Wariant prezentacji – radar to wariant porównawczy (pkt 9), słupki to wariant końcowy. */
+  protected readonly variant = signal<'bars' | 'radar'>('bars');
+  private readonly radar = viewChild<ElementRef<SVGSVGElement>>('radar');
+
+  constructor() {
+    afterRenderEffect(() => this.renderRadar());
+  }
 
   /** Kliknięty kraj, a gdy nic nie wybrano – lider rankingu. */
   protected readonly shown = computed(
@@ -87,4 +94,45 @@ export class CountryCard {
   });
 
   protected readonly infoCriteria = computed(() => this.state.criteria().filter((c) => !c.rankable));
+
+  /** Radar: osie = kryteria z wagą > 0, promień = ocena 0–100; linia przerywana = mediana UE. */
+  private renderRadar(): void {
+    const el = this.radar()?.nativeElement;
+    const rows = this.rows().filter((r) => r.weightShare > 0);
+    if (!el) return;
+    const svg = d3.select(el);
+    svg.selectAll('*').remove();
+    if (rows.length < 3) return;
+
+    const width = 460;
+    const height = 340;
+    const r = 105;
+    const g = svg.append('g').attr('transform', `translate(${width / 2}, ${height / 2})`);
+    const angle = (i: number) => (i / rows.length) * 2 * Math.PI - Math.PI / 2;
+    const point = (i: number, v: number): [number, number] => [
+      Math.cos(angle(i)) * (r * v) / 100,
+      Math.sin(angle(i)) * (r * v) / 100,
+    ];
+
+    for (const level of [25, 50, 75, 100]) {
+      g.append('polygon')
+        .attr('class', 'grid')
+        .attr('points', rows.map((_, i) => point(i, level).join(',')).join(' '));
+    }
+    rows.forEach((row, i) => {
+      const [x, y] = point(i, 100);
+      g.append('line').attr('class', 'grid').attr('x1', 0).attr('y1', 0).attr('x2', x).attr('y2', y);
+      const [lx, ly] = point(i, 118);
+      g.append('text')
+        .attr('class', 'axis-label')
+        .attr('x', lx)
+        .attr('y', ly)
+        .attr('text-anchor', Math.abs(lx) < 10 ? 'middle' : lx > 0 ? 'start' : 'end')
+        .attr('dy', '0.35em')
+        .text(row.c.label.length > 22 ? row.c.label.slice(0, 21) + '…' : row.c.label);
+    });
+    const polygon = (values: (number | null)[]) => values.map((v, i) => point(i, v ?? 0).join(',')).join(' ');
+    g.append('polygon').attr('class', 'median-shape').attr('points', polygon(rows.map((row) => row.median)));
+    g.append('polygon').attr('class', 'country-shape').attr('points', polygon(rows.map((row) => row.score)));
+  }
 }

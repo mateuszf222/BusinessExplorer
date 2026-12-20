@@ -16,7 +16,20 @@
     }
     <p class="explanation">{{ explanation() }}</p>
 
-    <table>
+    <div class="variant" role="group" aria-label="Wariant prezentacji">
+      <button type="button" [class.active]="variant() === 'bars'" (click)="variant.set('bars')">Słupki</button>
+      <button type="button" [class.active]="variant() === 'radar'" (click)="variant.set('radar')">Radar (wariant porównawczy)</button>
+    </div>
+
+    @if (variant() === 'radar') {
+      <svg #radar class="chart radar" viewBox="0 0 460 340" role="img" aria-label="Radar ocen kryteriów na tle mediany UE"></svg>
+      <p class="hint">
+        <span class="key country"></span> {{ country.name }} <span class="key median"></span> mediana UE · tylko kryteria z wagą &gt; 0.
+        Kształt zależy od kolejności osi, a kąt i pole odczytuje się mniej dokładnie niż długość – dlatego wariantem końcowym są słupki.
+      </p>
+    }
+
+    <table [hidden]="variant() === 'radar'">
       <thead>
         <tr>
           <th>Kryterium</th>

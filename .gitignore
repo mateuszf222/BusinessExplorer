@@ -48,3 +48,6 @@ Thumbs.db
 
 # Archiwum do oddania
 *.zip
+
+# Paczki do oddania (scripts/pack.ps1)
+/release

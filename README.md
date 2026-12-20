@@ -36,6 +36,25 @@ python scripts/fetch_data.py --offline  # przetwarza tylko istniejące pliki z d
 
 Opis wskaźników, lat, przetwarzania i ograniczeń: [docs/SOURCES.md](docs/SOURCES.md).
 
+## Testy i weryfikacja
+
+```bash
+npm test                                   # 14 testów jednostkowych modelu rankingu
+python scripts/verify_ranking.py PL LT     # niezależne przeliczenie rankingu (bez kodu aplikacji)
+```
+
+Dane testowe z celowo usuniętymi wartościami: dopisz `?dane=test` do adresu aplikacji (np. `index.html?dane=test`).
+Wyniki scenariuszy, kontroli i wnioski: [docs/TESTY.md](docs/TESTY.md).
+
+## Oddanie projektu
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/pack.ps1 -Nazwa kowalski_nowak_projekt_zaliczeniowy
+```
+
+Tworzy `release/<Nazwa>.zip` (build + źródła + dane + dokumentacja, bez `node_modules`).
+Przed wysłaniem rozpakuj ZIP do nowego folderu i sprawdź `dist/business-explorer/browser/index.html` w Live Server.
+
 ## Struktura
 
 ```

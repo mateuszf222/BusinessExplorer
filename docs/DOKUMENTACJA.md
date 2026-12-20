@@ -37,15 +37,20 @@
 | Karta kraju | Jak wygląda profil kraju? | Poziome słupki ocen 0–100 z kreską mediany UE; kryteria z wagą 0 wyszarzone. |
 | Porównanie profili | Jak zmienia się ranking przy innym profilu? | Tabela pozycji, zmiana ▲/▼ i główny atut / powód odrzucenia. |
 
-**Porównanie wariantów (pkt 9):** TODO – karta kraju: słupki (wybrane) vs radar; zrzuty w `docs/warianty/`.
+**Porównanie wariantów (pkt 9) – karta kraju: słupki vs radar.** Oba warianty są w aplikacji (przełącznik w karcie), zrzuty: [warianty/karta_slupki.png](warianty/karta_slupki.png), [warianty/karta_radar.png](warianty/karta_radar.png).
+Wybrano **słupki**: (1) długość na wspólnej skali odczytuje się dokładniej niż kąt i pole (Cleveland & McGill); (2) kształt radaru zależy od arbitralnej kolejności osi, a pole rośnie kwadratowo z wartością; (3) słupki są wyrównane z wartością i wagą w tym samym wierszu (Gestalt: bliskość), mieszczą wszystkie 13 kryteriów z pełnymi etykietami i kreską mediany. Radar daje szybki „kształt profilu” na tle mediany, ale tylko dla kilku kryteriów i z uciętymi etykietami. Test z osobą spoza zespołu (bonus): TODO.
 **Zadanie indywidualizujące:** TODO
 
 ## 5. Testy i wnioski
 
-Automatyczne (`npm test`, 14 testów): normalizacja obu kierunków, `max = min`, ręczne przeliczenie wyniku dwóch krajów, brak danych, łączne filtry, brak wyników, wybór krajów, kryterium nierankingowe.
-Sprawdzone w przeglądarce (Playwright, 2026-12-20): klik PL na mapie → karta, ranking i scatter zaznaczają PL; klik EE w rankingu → mapa; MIN = 1000 → 0/27 i komunikat; Reset → 14/27; brak błędów konsoli.
+Pełne tabele (oczekiwane / rzeczywiste), obliczenia i wnioski: **[TESTY.md](TESTY.md)**.
 
-TODO: 3 scenariusze z oczekiwanym i rzeczywistym wynikiem, ręczne przeliczenie 2 krajów na danych rzeczywistych, 3 kontrole, 3 wnioski (kompromis, zmiana preferencji, ograniczenie), test po rozpakowaniu ZIP.
+- **Scenariusze** na buildzie rozpakowanym z ZIP: (0) uruchomienie, (1) łączne filtry → 3 kraje, brak wyników, reset, (2) waga ICT = 0 → PL z 7. na 3., synchronizacja mapa ↔ ranking ↔ scatter ↔ karta, (3) dane testowe z brakami (`?dane=test`) → PL i MT odrzucone z powodem „brak danych”. **21/21 zgodnych**, brak błędów konsoli. Testy jednostkowe: 14/14.
+- **Niezależne przeliczenie** (`scripts/verify_ranking.py`): PL 54,16 (#7), LT 65,26 (#1) w profilu startup IT – zgodne z aplikacją.
+- **Kontrole:** K1 identyfikatory EL/GRC (27/27 połączeń), K2 brak danych ≠ 0, K3 wartości odstające LU/IE w PKB pc (20/27 krajów s < 0,25 – ograniczenie), K4 błędna flaga OECD (poprawione), K5 nakładanie legendy i etykiet (poprawione).
+- **Wnioski:** (1) kompromis – koszt pracy IT i podaż kadr ICT: r = 0,64; tylko HR, LT, PT tanie i z kadrami; (2) zmiana preferencji – LT 1. → 8., ES 11. → 1. przy profilu usługowym; (3) ograniczenie – CIT ustawowy vs EATR: FR 36,13% vs 23,61%, HU 9% vs 11,96%.
+
+TODO (zespół): ręczna kontrola 2–3 wartości w Eurostat Data Browser.
 
 ## 6. Wkład własny
 

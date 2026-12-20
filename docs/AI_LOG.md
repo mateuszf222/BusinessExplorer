@@ -63,3 +63,19 @@ Układ wpisu: autor | narzędzie / skill | rzeczywisty prompt | cel | rezultat |
   - `var(--…)` w atrybutach SVG nie jest niezawodne – wypełnienia przez `style`.
 - **TODO (zespół):** każda osoba przegląda i rozumie swój moduł (mapa / ranking+filtry / wykresy+synchronizacja), umie go zmodyfikować bez AI; ręczne przeliczenie 2 krajów na danych rzeczywistych.
 - **Wkład własny:** TODO
+
+## 6. Weryfikacja, warianty i pakowanie
+
+- **Autor:** mateuszf222
+- **Narzędzie:** Claude Code, Claude Opus 5.5; skill `playwright`
+- **Prompt:** „Wykonaj dalej.”
+- **Cel:** wymagania pkt 9, 10 i 14: wariant porównawczy, scenariusze testowe, niezależne przeliczenie, kontrole, wnioski, paczka ZIP.
+- **Rezultat:** radar jako wariant porównawczy karty kraju, przełącznik danych testowych `?dane=test`, `scripts/verify_ranking.py`, `scripts/pack.ps1`, `docs/TESTY.md`.
+- **Weryfikacja przez AI w trakcie:**
+  - wartości oczekiwane scenariuszy policzone niezależnie w Pythonie przed uruchomieniem testu w przeglądarce,
+  - pierwszy przebieg: 1 rozbieżność okazała się błędem w teście (porównanie listy posortowanej z nieposortowaną) – poprawiono test, nie aplikację,
+  - `http.server` Pythona zrywał połączenie (ERR_CONNECTION_RESET) przy pobieraniu `main.js` przez Chromium, choć curl pobierał plik w całości – zastąpiony prostym serwerem Node; to problem środowiska testowego, nie aplikacji,
+  - `pack.ps1` z polskimi znakami nie parsował się w Windows PowerShell 5.1 (plik bez BOM czytany jako cp1250) – skrypt przepisany na ASCII,
+  - przeliczenie ujawniło problem metodologiczny: wartości odstające LU/IE w PKB per capita (kontrola K3) – opisane jako ograniczenie, decyzja o poprawce dla zespołu.
+- **TODO (zespół):** sprawdzić wnioski w TESTY.md i przeformułować je własnymi słowami; test wariantów z osobą spoza zespołu (bonus).
+- **Wkład własny:** TODO

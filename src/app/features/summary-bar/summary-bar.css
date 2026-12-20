@@ -1,0 +1,15 @@
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.label {
+  margin-right: 4px;
+  color: var(--text-muted);
+}
+
+button {
+  margin-left: auto;
+}

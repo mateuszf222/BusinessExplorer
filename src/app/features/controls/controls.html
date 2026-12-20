@@ -1,0 +1,31 @@
+<section class="panel">
+  <h2>Ustawienia</h2>
+  <p class="question">Jaki rodzaj firmy zakładam i jakie mam ograniczenia?</p>
+
+  <label class="field">
+    Profil działalności
+    <select [value]="state.profileId() ?? ''" (change)="onProfileChange($event)">
+      @for (profile of state.profiles(); track profile.id) {
+        <option [value]="profile.id">{{ profile.label }}</option>
+      }
+    </select>
+  </label>
+
+  <h3>Warunki graniczne (MIN/MAX)</h3>
+  <p class="placeholder">TODO: progi</p>
+
+  <h3>Wagi kryteriów</h3>
+  <p class="placeholder">TODO: suwaki wag</p>
+
+  <h3>Odrzucone ({{ state.rejected().length }})</h3>
+  <ul class="rejected">
+    @for (country of state.rejected(); track country.geo) {
+      <li>
+        <strong>{{ country.name }}</strong>
+        @for (reason of country.reasons; track reason.criterionId + reason.kind) {
+          <span class="reason">{{ reason.criterionId }}: {{ reason.kind }}</span>
+        }
+      </li>
+    }
+  </ul>
+</section>

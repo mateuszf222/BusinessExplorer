@@ -1,0 +1,32 @@
+[
+  {
+    "id": "startup-it",
+    "label": "Startup IT",
+    "description": "Wersja robocza wag – do uzasadnienia przez zespół. Liczą się kadry IT, koszt pracy w sekcji J, efektywne opodatkowanie i cyfryzacja; rynek lokalny ma małe znaczenie (sprzedaż za granicę). Progi ustalić po wczytaniu danych.",
+    "weights": {
+      "labour_cost_it": 20,
+      "eatr": 15,
+      "ict_specialists": 25,
+      "digital_skills": 15,
+      "birth_rate": 10,
+      "tertiary_education": 10,
+      "gdp_pc_pps": 5
+    },
+    "thresholds": []
+  },
+  {
+    "id": "uslugi-lokalne",
+    "label": "Lokalna firma usługowa",
+    "description": "Wersja robocza wag – do uzasadnienia przez zespół. Liczą się wielkość i zamożność rynku, koszt pracy ogółem, klin podatkowy i nasycenie konkurencją. Progi ustalić po wczytaniu danych.",
+    "weights": {
+      "labour_cost_total": 20,
+      "tax_wedge": 15,
+      "gdp_pc_pps": 20,
+      "population": 15,
+      "enterprise_density": 10,
+      "unemployment": 10,
+      "eatr": 10
+    },
+    "thresholds": []
+  }
+]

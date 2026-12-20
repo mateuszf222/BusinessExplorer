@@ -1,5 +1,28 @@
 <section class="panel">
-  <h2>Mapa wyniku</h2>
-  <p class="question">Gdzie w Europie są najlepsze lokalizacje dla mojego profilu?</p>
-  <svg #chart class="chart" role="img" aria-label="Mapa wyniku"></svg>
+  <div class="head">
+    <div>
+      <h2>Mapa</h2>
+      <p class="question">Gdzie w Europie są najlepsze lokalizacje dla mojego profilu?</p>
+    </div>
+    <label>
+      Pokaż
+      <select [value]="state.mapMetric()" (change)="onMetricChange($event)">
+        <option value="score">Wynik rankingu</option>
+        @for (c of state.criteria(); track c.id) {
+          <option [value]="c.id">{{ c.label }}</option>
+        }
+      </select>
+    </label>
+  </div>
+  @if (metricCriterion(); as c) {
+    <p class="note">
+      {{ c.direction === 'max' ? 'Więcej = lepiej.' : 'Mniej = lepiej.' }} Ciemniej = wyższa wartość. Źródło: {{ c.source }}, {{ c.year }}.
+    </p>
+  } @else {
+    <p class="note">Ciemniej = lepszy wynik przy bieżących wagach. Wynik jest względny wobec UE27, nie bezwzględną oceną.</p>
+  }
+  <div class="map-wrap">
+    <svg #chart class="chart" [attr.viewBox]="viewBox" role="img" aria-label="Mapa Europy z wynikiem rankingu"></svg>
+    <div #tooltip class="tooltip" hidden></div>
+  </div>
 </section>

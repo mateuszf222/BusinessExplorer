@@ -1,5 +1,20 @@
 <section class="panel">
   <h2>Ranking</h2>
   <p class="question">Który kraj wygrywa i dzięki którym kryteriom?</p>
-  <svg #chart class="chart" role="img" aria-label="Ranking"></svg>
+  <ul class="legend">
+    @for (item of legend(); track item.c.id) {
+      <li><span class="swatch" [style.background]="item.color"></span>{{ item.c.label }}</li>
+    }
+  </ul>
+  @if (ranked().length === 0) {
+    <p class="placeholder" role="status">Brak krajów w rankingu – żaden nie spełnia warunków albo wszystkie wagi są równe 0.</p>
+  }
+  <div class="chart-wrap">
+    <svg #chart class="chart" [attr.viewBox]="viewBox()" role="img" aria-label="Ranking krajów – wynik i wkład kryteriów"></svg>
+    <div #tooltip class="tooltip" hidden></div>
+  </div>
+  <p class="note">
+    Wynik 0–100 = suma ważona ocen znormalizowanych (min–max w UE27). Długość segmentu = wkład kryterium.
+    * niepełne dane – brakujące kryterium pominięte. Odrzucone kraje ({{ state.rejected().length }}) – lista w panelu ustawień.
+  </p>
 </section>

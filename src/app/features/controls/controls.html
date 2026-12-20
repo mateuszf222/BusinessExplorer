@@ -10,20 +10,70 @@
       }
     </select>
   </label>
+  @if (state.profile(); as profile) {
+    <p class="hint">{{ profile.description }}</p>
+  }
 
-  <h3>Warunki graniczne (MIN/MAX)</h3>
-  <p class="placeholder">TODO: progi</p>
+  <details>
+    <summary>Kraje do porównania ({{ selectedCount() }}/{{ state.countries().length }})</summary>
+    <div class="row-buttons">
+      <button type="button" (click)="state.selectAllCountries()">Wszystkie</button>
+      <button type="button" (click)="state.selectNoCountries()">Żadne</button>
+    </div>
+    <div class="countries">
+      @for (country of state.countries(); track country.geo) {
+        <label>
+          <input type="checkbox" [checked]="state.isSelected(country.geo)" (change)="state.toggleCountry(country.geo)" />
+          {{ country.name }}
+        </label>
+      }
+    </div>
+  </details>
+
+  <h3>Warunki graniczne</h3>
+  @for (t of state.thresholds(); track t.criterionId) {
+    @let c = criterion(t.criterionId);
+    <div class="threshold">
+      <div class="threshold-head">
+        <span>{{ c?.label }} <small>[{{ c?.unit }}]</small></span>
+        <button type="button" class="icon" (click)="state.removeThreshold(t.criterionId)" [attr.aria-label]="'Usuń warunek ' + c?.label">×</button>
+      </div>
+      <div class="threshold-inputs">
+        <input type="text" inputmode="decimal" placeholder="MIN" [value]="t.min ?? ''" (change)="onThreshold(t.criterionId, 'min', $event)" aria-label="Minimum" />
+        <input type="text" inputmode="decimal" placeholder="MAX" [value]="t.max ?? ''" (change)="onThreshold(t.criterionId, 'max', $event)" aria-label="Maksimum" />
+      </div>
+      <small class="hint">W danych: {{ formatValue(ranges()[t.criterionId].min, c) }} – {{ formatValue(ranges()[t.criterionId].max, c) }}</small>
+    </div>
+  }
+  <select class="add" (change)="onAddThreshold($event)" aria-label="Dodaj warunek">
+    <option value="">+ dodaj warunek…</option>
+    @for (c of freeCriteria(); track c.id) {
+      <option [value]="c.id">{{ c.label }}</option>
+    }
+  </select>
 
   <h3>Wagi kryteriów</h3>
-  <p class="placeholder">TODO: suwaki wag</p>
+  <p class="hint">0 = kryterium pomijane. Udział = waga / suma wag.</p>
+  @for (c of rankable(); track c.id) {
+    <label class="weight">
+      <span class="weight-label" [title]="c.description">
+        {{ c.label }} <small>{{ c.direction === 'max' ? '↑ więcej = lepiej' : '↓ mniej = lepiej' }}</small>
+      </span>
+      <input type="range" min="0" max="30" step="1" [value]="weight(c.id)" (input)="onWeight(c.id, $event)" />
+      <span class="weight-value">{{ weight(c.id) }} <small>({{ share(c.id) }})</small></span>
+    </label>
+  }
 
   <h3>Odrzucone ({{ state.rejected().length }})</h3>
+  @if (state.passing().length === 0) {
+    <p class="empty" role="status">Żaden kraj nie spełnia wszystkich warunków. Złagodź progi lub kliknij Reset.</p>
+  }
   <ul class="rejected">
     @for (country of state.rejected(); track country.geo) {
       <li>
-        <strong>{{ country.name }}</strong>
-        @for (reason of country.reasons; track reason.criterionId + reason.kind) {
-          <span class="reason">{{ reason.criterionId }}: {{ reason.kind }}</span>
+        <button type="button" class="link" (click)="state.focus(country.geo)">{{ country.name }}</button>
+        @for (reason of country.reasons; track $index) {
+          <span class="reason">{{ reasonText(reason) }}</span>
         }
       </li>
     }

@@ -1,0 +1,50 @@
+<section class="panel">
+  <h2>Porównanie profili</h2>
+  <p class="question">Jak zmienia się ranking, gdy zmieniam rodzaj działalności? (gotowe wagi i progi profili, ten sam wybór krajów)</p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Kraj</th>
+          @for (p of profiles(); track p.id) {
+            <th>
+              <button type="button" class="link" (click)="state.applyProfile(p.id)" [class.current]="p.id === state.profileId()">{{ p.label }}</button>
+            </th>
+          }
+          <th>Zmiana</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.geo) {
+          <tr [class.focused]="row.geo === state.focusedGeo()" (click)="state.focus(row.geo)" (mouseenter)="state.hover(row.geo)" (mouseleave)="state.hover(null)">
+            <td class="name">{{ row.name }}</td>
+            @for (cell of row.cells; track $index) {
+              <td>
+                @if (cell.rank != null) {
+                  <strong>#{{ cell.rank }}</strong>
+                } @else {
+                  <span class="out">odpada</span>
+                }
+                <small>{{ cell.why }}</small>
+              </td>
+            }
+            <td class="delta">
+              @if (row.delta == null) {
+                <span class="out">—</span>
+              } @else if (row.delta > 0) {
+                <span class="up">▲ {{ row.delta }}</span>
+              } @else if (row.delta < 0) {
+                <span class="down">▼ {{ abs(row.delta) }}</span>
+              } @else {
+                <span>=</span>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  @if (profiles().length >= 2) {
+    <p class="note">Zmiana = pozycja w „{{ profiles()[0].label }}” minus pozycja w „{{ profiles()[1].label }}” (▲ = wyżej w drugim profilu). Kliknij nazwę profilu, aby go zastosować.</p>
+  }
+</section>

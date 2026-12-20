@@ -2,7 +2,7 @@
   {
     "id": "startup-it",
     "label": "Startup IT",
-    "description": "Wersja robocza wag – do uzasadnienia przez zespół. Liczą się kadry IT, koszt pracy w sekcji J, efektywne opodatkowanie i cyfryzacja; rynek lokalny ma małe znaczenie (sprzedaż za granicę). Progi ustalić po wczytaniu danych.",
+    "description": "Startup tworzący oprogramowanie, sprzedający głównie za granicę. Liczą się kadry IT, koszt pracy w sekcji J, efektywne opodatkowanie i cyfryzacja; rynek lokalny ma małe znaczenie. Progi: koszt pracy IT ≤ 50 EUR/h (budżet zespołu), specjaliści ICT ≥ 4,5% zatrudnionych (rynek kadr).",
     "weights": {
       "labour_cost_it": 20,
       "eatr": 15,
@@ -12,12 +12,23 @@
       "tertiary_education": 10,
       "gdp_pc_pps": 5
     },
-    "thresholds": []
+    "thresholds": [
+      {
+        "criterionId": "labour_cost_it",
+        "min": null,
+        "max": 50
+      },
+      {
+        "criterionId": "ict_specialists",
+        "min": 4.5,
+        "max": null
+      }
+    ]
   },
   {
     "id": "uslugi-lokalne",
     "label": "Lokalna firma usługowa",
-    "description": "Wersja robocza wag – do uzasadnienia przez zespół. Liczą się wielkość i zamożność rynku, koszt pracy ogółem, klin podatkowy i nasycenie konkurencją. Progi ustalić po wczytaniu danych.",
+    "description": "Firma usługowa obsługująca klientów lokalnie (np. sieć punktów usługowych). Liczą się wielkość i zamożność rynku, koszt pracy ogółem, klin podatkowy dla niskich płac i nasycenie konkurencją. Progi: koszt pracy ogółem ≤ 40 EUR/h, ludność ≥ 2 mln (minimalny rynek).",
     "weights": {
       "labour_cost_total": 20,
       "tax_wedge": 15,
@@ -27,6 +38,17 @@
       "unemployment": 10,
       "eatr": 10
     },
-    "thresholds": []
+    "thresholds": [
+      {
+        "criterionId": "labour_cost_total",
+        "min": null,
+        "max": 40
+      },
+      {
+        "criterionId": "population",
+        "min": 2000000,
+        "max": null
+      }
+    ]
   }
 ]

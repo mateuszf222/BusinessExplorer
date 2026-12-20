@@ -1,0 +1,75 @@
+.scroll {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  text-align: left;
+}
+
+td,
+th {
+  padding: 3px 6px;
+  border-bottom: 1px solid #eef0f3;
+}
+
+tbody tr {
+  cursor: pointer;
+}
+
+tbody tr:hover {
+  background: #eef2f7;
+}
+
+tr.focused {
+  background: #dbe7f3;
+}
+
+td small {
+  display: block;
+  color: var(--text-muted);
+}
+
+.name {
+  font-weight: 600;
+}
+
+.out {
+  color: var(--text-muted);
+}
+
+.up {
+  color: #15803d;
+}
+
+.down {
+  color: var(--danger);
+}
+
+.link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.link.current {
+  text-decoration: underline;
+}
+
+.note {
+  margin: 6px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}

@@ -1,5 +1,32 @@
 <section class="panel">
   <h2>Kompromisy</h2>
   <p class="question">Co zyskuję, a co tracę, wybierając tańszą lokalizację?</p>
-  <svg #chart class="chart" role="img" aria-label="Kompromisy"></svg>
+  <div class="axes">
+    <label>
+      Oś X
+      <select [value]="xId()" (change)="onAxis('x', $event)">
+        @for (c of state.criteria(); track c.id) {
+          <option [value]="c.id" [selected]="c.id === xId()">{{ c.label }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      Oś Y
+      <select [value]="yId()" (change)="onAxis('y', $event)">
+        @for (c of state.criteria(); track c.id) {
+          <option [value]="c.id" [selected]="c.id === yId()">{{ c.label }}</option>
+        }
+      </select>
+    </label>
+  </div>
+  <div class="chart-wrap">
+    <svg #chart class="chart" [attr.viewBox]="viewBox" role="img" aria-label="Wykres rozrzutu dwóch wskaźników"></svg>
+    <div #tooltip class="tooltip" hidden></div>
+  </div>
+  <p class="note">
+    <span class="dot pass"></span> spełnia warunki <span class="dot fail"></span> odrzucony · wielkość = ludność.
+    @if (omitted().length) {
+      Pominięto (brak danych): {{ omitted().join(', ') }}.
+    }
+  </p>
 </section>

@@ -48,3 +48,18 @@ Układ wpisu: autor | narzędzie / skill | rzeczywisty prompt | cel | rezultat |
   - kody krajów zgodne z mapą – 27/27 połączeń.
 - **TODO (zespół):** ręcznie porównać 2–3 wartości z Eurostat Data Browser i opisać to tutaj jako własną weryfikację.
 - **Wkład własny:** TODO
+
+## 5. Implementacja dashboardu
+
+- **Autor:** mateuszf222
+- **Narzędzie:** Claude Code, Claude Opus 5.5; skill `playwright` (lokalny, `~/.claude/skills/playwright`) do testów w przeglądarce
+- **Prompt:** „Wykonuj dalej. Dane mają pokazywać się na frontendzie”
+- **Cel:** działająca aplikacja: model rankingu, filtry, wagi, mapa, ranking, scatter, karta kraju, porównanie profili.
+- **Rezultat:** gałąź `feat/dashboard`; progi profili ustawione na podstawie zakresu danych (startup IT: 13/27 krajów, usługi: 14/27).
+- **Weryfikacja przez AI w trakcie:**
+  - 14 testów jednostkowych modelu (w tym ręcznie policzone wyniki: 0,75 i 5/12),
+  - test w przeglądarce (Playwright): synchronizacja widoków, brak wyników, reset, brak błędów konsoli; pierwsze odczyty dawały fałszywy alarm, bo test czytał stronę przed przerysowaniem – powtórzone z oczekiwaniem,
+  - znacznik Malty nachodził na legendę mapy – przesunięta legenda,
+  - `var(--…)` w atrybutach SVG nie jest niezawodne – wypełnienia przez `style`.
+- **TODO (zespół):** każda osoba przegląda i rozumie swój moduł (mapa / ranking+filtry / wykresy+synchronizacja), umie go zmodyfikować bez AI; ręczne przeliczenie 2 krajów na danych rzeczywistych.
+- **Wkład własny:** TODO

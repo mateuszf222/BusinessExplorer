@@ -1,0 +1,156 @@
+[
+  {
+    "id": "labour_cost_it",
+    "label": "Koszt pracy – IT (sekcja J)",
+    "unit": "EUR/h",
+    "direction": "min",
+    "group": "koszty",
+    "source": "Eurostat lc_lci_lev",
+    "year": null,
+    "description": "Średni godzinowy koszt pracy w sekcji J NACE Rev. 2 (informacja i komunikacja).",
+    "rankable": true
+  },
+  {
+    "id": "labour_cost_total",
+    "label": "Koszt pracy – ogółem",
+    "unit": "EUR/h",
+    "direction": "min",
+    "group": "koszty",
+    "source": "Eurostat lc_lci_lev",
+    "year": null,
+    "description": "Średni godzinowy koszt pracy w gospodarce (B–S bez O).",
+    "rankable": true
+  },
+  {
+    "id": "tax_wedge",
+    "label": "Klin podatkowy od kosztu pracy",
+    "unit": "%",
+    "direction": "min",
+    "group": "podatki",
+    "source": "Eurostat earn_nt_taxwedge",
+    "year": null,
+    "description": "Podatek dochodowy i składki jako % całkowitego kosztu pracy; wariant gospodarstwa domowego opisać w SOURCES.md.",
+    "rankable": true
+  },
+  {
+    "id": "cit_statutory",
+    "label": "Ustawowa stawka CIT",
+    "unit": "%",
+    "direction": "min",
+    "group": "podatki",
+    "source": "OECD Corporate Tax Statistics – statutory CIT rates",
+    "year": null,
+    "description": "Łączna nominalna stawka. Tylko informacyjnie: nie jest rzeczywistym obciążeniem firmy.",
+    "rankable": false
+  },
+  {
+    "id": "eatr",
+    "label": "Efektywna średnia stawka CIT (EATR)",
+    "unit": "%",
+    "direction": "min",
+    "group": "podatki",
+    "source": "OECD Corporate Tax Statistics – effective tax rates",
+    "year": null,
+    "description": "Modelowa efektywna stawka dla typowej inwestycji, uwzględnia podstawę opodatkowania i ulgi.",
+    "rankable": true
+  },
+  {
+    "id": "ict_specialists",
+    "label": "Specjaliści ICT",
+    "unit": "% zatrudnionych",
+    "direction": "max",
+    "group": "kadry",
+    "source": "Eurostat isoc_sks_itspt",
+    "year": null,
+    "description": "Udział specjalistów ICT w zatrudnieniu ogółem.",
+    "rankable": true
+  },
+  {
+    "id": "tertiary_education",
+    "label": "Wykształcenie wyższe (25–64 lata)",
+    "unit": "%",
+    "direction": "max",
+    "group": "kadry",
+    "source": "Eurostat edat_lfse_03",
+    "year": null,
+    "description": "Udział osób z wykształceniem wyższym (ISCED 5–8) w populacji 25–64.",
+    "rankable": true
+  },
+  {
+    "id": "unemployment",
+    "label": "Stopa bezrobocia",
+    "unit": "%",
+    "direction": "max",
+    "group": "kadry",
+    "source": "Eurostat une_rt_a",
+    "year": null,
+    "description": "Dostępność osób do pracy. Kierunek max ma sens tylko jako miara podaży pracy – uzasadnić w dokumentacji.",
+    "rankable": true
+  },
+  {
+    "id": "gdp_pc_pps",
+    "label": "PKB per capita w PPS",
+    "unit": "UE27 = 100",
+    "direction": "max",
+    "group": "rynek",
+    "source": "Eurostat nama_10_pc",
+    "year": null,
+    "description": "Zamożność rynku z uwzględnieniem różnic cen.",
+    "rankable": true
+  },
+  {
+    "id": "population",
+    "label": "Liczba ludności",
+    "unit": "osoby",
+    "direction": "max",
+    "group": "rynek",
+    "source": "Eurostat demo_pjan",
+    "year": null,
+    "description": "Wielkość rynku lokalnego (stan na 1 stycznia).",
+    "rankable": true
+  },
+  {
+    "id": "birth_rate",
+    "label": "Wskaźnik powstawania przedsiębiorstw",
+    "unit": "% aktywnych",
+    "direction": "max",
+    "group": "dynamika",
+    "source": "Eurostat Business demography (kod tabeli do weryfikacji)",
+    "year": null,
+    "description": "Nowe przedsiębiorstwa w roku t jako % przedsiębiorstw aktywnych w roku t.",
+    "rankable": true
+  },
+  {
+    "id": "enterprise_density",
+    "label": "Aktywne przedsiębiorstwa na 1000 mieszkańców",
+    "unit": "szt./1000 os.",
+    "direction": "min",
+    "group": "dynamika",
+    "source": "Wyliczone: Eurostat Business demography / demo_pjan",
+    "year": null,
+    "description": "Nasycenie rynku konkurencją; wzór w docs/DOKUMENTACJA.md.",
+    "rankable": true
+  },
+  {
+    "id": "digital_skills",
+    "label": "Co najmniej podstawowe umiejętności cyfrowe",
+    "unit": "% osób 16–74",
+    "direction": "max",
+    "group": "infrastruktura",
+    "source": "Eurostat isoc_sk_dskl_i21",
+    "year": null,
+    "description": "Udział osób z co najmniej podstawowymi ogólnymi umiejętnościami cyfrowymi.",
+    "rankable": true
+  },
+  {
+    "id": "lpi",
+    "label": "Logistics Performance Index",
+    "unit": "skala 1–5",
+    "direction": "max",
+    "group": "infrastruktura",
+    "source": "World Bank LP.LPI.OVRL.XQ (2023)",
+    "year": null,
+    "description": "Ogólna ocena jakości logistyki kraju.",
+    "rankable": true
+  }
+]

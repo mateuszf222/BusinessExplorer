@@ -1,0 +1,23 @@
+<header class="app-header">
+  <h1>Gdzie założyć firmę?</h1>
+  <p class="subtitle">Doradca wyboru kraju UE dla nowej działalności gospodarczej</p>
+</header>
+
+@if (state.loadError(); as error) {
+  <p class="error" role="alert">{{ error }}</p>
+}
+
+<app-summary-bar class="area-summary" />
+
+<main class="dashboard">
+  <app-controls class="area-controls" />
+  <app-choropleth-map class="area-map" />
+  <app-ranking-chart class="area-ranking" />
+  <app-tradeoff-scatter class="area-scatter" />
+  <app-country-card class="area-card" />
+</main>
+
+<footer class="app-footer">
+  Źródła danych: Eurostat, OECD, World Bank – szczegóły w docs/SOURCES.md.
+  Ranking zależy od danych, modelu i wybranych preferencji – nie jest uniwersalną oceną.
+</footer>

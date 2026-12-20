@@ -1,0 +1,21 @@
+h3 {
+  margin: 16px 0 4px;
+  font-size: 0.9rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rejected {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.reason {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}

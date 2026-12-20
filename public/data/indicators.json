@@ -1,1 +1,620 @@
-[]
+[
+  {
+    "geo": "AT",
+    "name": "Austria",
+    "values": {
+      "labour_cost_it": 61.6,
+      "labour_cost_total": 46.3,
+      "tax_wedge": 42.6,
+      "cit_statutory": 23.0,
+      "eatr": 21.95,
+      "ict_specialists": 5.4,
+      "tertiary_education": 37.6,
+      "unemployment": 5.7,
+      "gdp_pc_pps": 118.0,
+      "population": 9215956.0,
+      "birth_rate": 6.3,
+      "enterprise_density": 68.57,
+      "digital_skills": 72.76,
+      "digital_intensity_sme": 72.22
+    },
+    "flags": {
+      "labour_cost_it": "p",
+      "labour_cost_total": "p"
+    }
+  },
+  {
+    "geo": "BE",
+    "name": "Belgia",
+    "values": {
+      "labour_cost_it": null,
+      "labour_cost_total": null,
+      "tax_wedge": 41.4,
+      "cit_statutory": 25.0,
+      "eatr": 23.39,
+      "ict_specialists": 5.9,
+      "tertiary_education": 47.5,
+      "unemployment": 6.2,
+      "gdp_pc_pps": 114.0,
+      "population": 11955308.0,
+      "birth_rate": 8.0,
+      "enterprise_density": 78.82,
+      "digital_skills": 61.09,
+      "digital_intensity_sme": 83.7
+    },
+    "flags": {
+      "gdp_pc_pps": "p",
+      "population": "p"
+    }
+  },
+  {
+    "geo": "BG",
+    "name": "Bułgaria",
+    "values": {
+      "labour_cost_it": 24.0,
+      "labour_cost_total": 12.0,
+      "tax_wedge": 34.9,
+      "cit_statutory": 10.0,
+      "eatr": 9.1,
+      "ict_specialists": 4.8,
+      "tertiary_education": 35.7,
+      "unemployment": 3.5,
+      "gdp_pc_pps": 70.0,
+      "population": 6423207.0,
+      "birth_rate": 10.44,
+      "enterprise_density": 64.4,
+      "digital_skills": 38.36,
+      "digital_intensity_sme": 49.93
+    },
+    "flags": {}
+  },
+  {
+    "geo": "HR",
+    "name": "Chorwacja",
+    "values": {
+      "labour_cost_it": 30.1,
+      "labour_cost_total": 18.4,
+      "tax_wedge": 38.3,
+      "cit_statutory": 18.0,
+      "eatr": 16.15,
+      "ict_specialists": 4.9,
+      "tertiary_education": 31.0,
+      "unemployment": 4.9,
+      "gdp_pc_pps": 79.0,
+      "population": 3876002.0,
+      "birth_rate": 11.86,
+      "enterprise_density": 65.28,
+      "digital_skills": 71.04,
+      "digital_intensity_sme": 63.45
+    },
+    "flags": {
+      "ict_specialists": "e",
+      "gdp_pc_pps": "p"
+    }
+  },
+  {
+    "geo": "CY",
+    "name": "Cypr",
+    "values": {
+      "labour_cost_it": 39.3,
+      "labour_cost_total": 21.7,
+      "tax_wedge": 24.1,
+      "cit_statutory": null,
+      "eatr": 11.4,
+      "ict_specialists": 4.9,
+      "tertiary_education": 52.1,
+      "unemployment": 4.4,
+      "gdp_pc_pps": 102.0,
+      "population": 996571.0,
+      "birth_rate": 9.7,
+      "enterprise_density": 97.67,
+      "digital_skills": 56.06,
+      "digital_intensity_sme": 74.29
+    },
+    "flags": {
+      "gdp_pc_pps": "p",
+      "population": "p"
+    }
+  },
+  {
+    "geo": "CZ",
+    "name": "Czechy",
+    "values": {
+      "labour_cost_it": 34.9,
+      "labour_cost_total": 19.8,
+      "tax_wedge": 39.9,
+      "cit_statutory": 21.0,
+      "eatr": 20.31,
+      "ict_specialists": 4.7,
+      "tertiary_education": 28.7,
+      "unemployment": 2.8,
+      "gdp_pc_pps": 92.0,
+      "population": 10915839.0,
+      "birth_rate": 9.56,
+      "enterprise_density": 125.4,
+      "digital_skills": 73.75,
+      "digital_intensity_sme": 70.81
+    },
+    "flags": {}
+  },
+  {
+    "geo": "DK",
+    "name": "Dania",
+    "values": {
+      "labour_cost_it": 63.5,
+      "labour_cost_total": 51.7,
+      "tax_wedge": 34.7,
+      "cit_statutory": 22.0,
+      "eatr": 21.56,
+      "ict_specialists": 5.7,
+      "tertiary_education": 46.1,
+      "unemployment": 6.4,
+      "gdp_pc_pps": 128.0,
+      "population": 6025603.0,
+      "birth_rate": 7.16,
+      "enterprise_density": 63.63,
+      "digital_skills": 85.5,
+      "digital_intensity_sme": 90.47
+    },
+    "flags": {}
+  },
+  {
+    "geo": "EE",
+    "name": "Estonia",
+    "values": {
+      "labour_cost_it": 38.4,
+      "labour_cost_total": 21.1,
+      "tax_wedge": 39.3,
+      "cit_statutory": 22.0,
+      "eatr": 18.7,
+      "ict_specialists": 6.8,
+      "tertiary_education": 42.1,
+      "unemployment": 7.5,
+      "gdp_pc_pps": 81.0,
+      "population": 1360745.0,
+      "birth_rate": 12.05,
+      "enterprise_density": 122.59,
+      "digital_skills": 63.67,
+      "digital_intensity_sme": 71.2
+    },
+    "flags": {
+      "ict_specialists": "e"
+    }
+  },
+  {
+    "geo": "FI",
+    "name": "Finlandia",
+    "values": {
+      "labour_cost_it": 51.1,
+      "labour_cost_total": 39.4,
+      "tax_wedge": 35.7,
+      "cit_statutory": 20.0,
+      "eatr": 19.8,
+      "ict_specialists": 7.8,
+      "tertiary_education": 42.7,
+      "unemployment": 9.7,
+      "gdp_pc_pps": 102.0,
+      "population": 5652881.0,
+      "birth_rate": 12.25,
+      "enterprise_density": 85.42,
+      "digital_skills": 83.02,
+      "digital_intensity_sme": 92.51
+    },
+    "flags": {}
+  },
+  {
+    "geo": "FR",
+    "name": "Francja",
+    "values": {
+      "labour_cost_it": 59.2,
+      "labour_cost_total": 44.3,
+      "tax_wedge": 38.0,
+      "cit_statutory": 36.13,
+      "eatr": 23.61,
+      "ict_specialists": 4.9,
+      "tertiary_education": 44.8,
+      "unemployment": 7.7,
+      "gdp_pc_pps": 96.0,
+      "population": 69112309.0,
+      "birth_rate": 14.23,
+      "enterprise_density": 81.78,
+      "digital_skills": 68.5,
+      "digital_intensity_sme": 68.45
+    },
+    "flags": {
+      "ict_specialists": "d",
+      "unemployment": "d",
+      "gdp_pc_pps": "p",
+      "population": "p"
+    }
+  },
+  {
+    "geo": "DE",
+    "name": "Niemcy",
+    "values": {
+      "labour_cost_it": 58.5,
+      "labour_cost_total": 45.0,
+      "tax_wedge": 44.7,
+      "cit_statutory": 30.13,
+      "eatr": 26.78,
+      "ict_specialists": 5.5,
+      "tertiary_education": 35.4,
+      "unemployment": 3.8,
+      "gdp_pc_pps": 117.0,
+      "population": 83467117.0,
+      "birth_rate": 7.78,
+      "enterprise_density": 38.83,
+      "digital_skills": 57.8,
+      "digital_intensity_sme": 79.87
+    },
+    "flags": {
+      "gdp_pc_pps": "p",
+      "birth_rate": "b",
+      "enterprise_density": "b"
+    }
+  },
+  {
+    "geo": "EL",
+    "name": "Grecja",
+    "values": {
+      "labour_cost_it": 25.8,
+      "labour_cost_total": 18.2,
+      "tax_wedge": 36.4,
+      "cit_statutory": 22.0,
+      "eatr": 21.05,
+      "ict_specialists": 2.5,
+      "tertiary_education": 34.9,
+      "unemployment": 8.9,
+      "gdp_pc_pps": 71.0,
+      "population": 10366586.0,
+      "birth_rate": 9.12,
+      "enterprise_density": 92.99,
+      "digital_skills": 52.5,
+      "digital_intensity_sme": 53.42
+    },
+    "flags": {
+      "gdp_pc_pps": "p",
+      "population": "ep"
+    }
+  },
+  {
+    "geo": "HU",
+    "name": "Węgry",
+    "values": {
+      "labour_cost_it": 24.4,
+      "labour_cost_total": 15.2,
+      "tax_wedge": 41.2,
+      "cit_statutory": 9.0,
+      "eatr": 11.96,
+      "ict_specialists": 4.6,
+      "tertiary_education": 31.6,
+      "unemployment": 4.4,
+      "gdp_pc_pps": 75.0,
+      "population": 9488428.0,
+      "birth_rate": 8.59,
+      "enterprise_density": 94.46,
+      "digital_skills": 61.47,
+      "digital_intensity_sme": 57.44
+    },
+    "flags": {
+      "ict_specialists": "e",
+      "gdp_pc_pps": "p"
+    }
+  },
+  {
+    "geo": "IE",
+    "name": "Irlandia",
+    "values": {
+      "labour_cost_it": 71.7,
+      "labour_cost_total": 44.2,
+      "tax_wedge": 22.5,
+      "cit_statutory": 12.5,
+      "eatr": 12.36,
+      "ict_specialists": 6.2,
+      "tertiary_education": 58.7,
+      "unemployment": 4.7,
+      "gdp_pc_pps": 219.0,
+      "population": 5510565.0,
+      "birth_rate": 10.83,
+      "enterprise_density": 76.65,
+      "digital_skills": 81.4,
+      "digital_intensity_sme": 73.38
+    },
+    "flags": {
+      "ict_specialists": "e"
+    }
+  },
+  {
+    "geo": "IT",
+    "name": "Włochy",
+    "values": {
+      "labour_cost_it": 38.4,
+      "labour_cost_total": 32.0,
+      "tax_wedge": 39.3,
+      "cit_statutory": 27.81,
+      "eatr": 25.74,
+      "ict_specialists": 3.8,
+      "tertiary_education": 22.3,
+      "unemployment": 6.1,
+      "gdp_pc_pps": 96.0,
+      "population": 58942828.0,
+      "birth_rate": 7.94,
+      "enterprise_density": 78.68,
+      "digital_skills": 51.12,
+      "digital_intensity_sme": 70.21
+    },
+    "flags": {
+      "ict_specialists": "e",
+      "population": "p"
+    }
+  },
+  {
+    "geo": "LV",
+    "name": "Łotwa",
+    "values": {
+      "labour_cost_it": 27.8,
+      "labour_cost_total": 16.3,
+      "tax_wedge": 38.9,
+      "cit_statutory": 20.0,
+      "eatr": 17.0,
+      "ict_specialists": 4.5,
+      "tertiary_education": 40.7,
+      "unemployment": 6.9,
+      "gdp_pc_pps": 70.0,
+      "population": 1845096.0,
+      "birth_rate": 13.92,
+      "enterprise_density": 81.29,
+      "digital_skills": 58.12,
+      "digital_intensity_sme": 59.18
+    },
+    "flags": {}
+  },
+  {
+    "geo": "LT",
+    "name": "Litwa",
+    "values": {
+      "labour_cost_it": 32.0,
+      "labour_cost_total": 17.8,
+      "tax_wedge": 36.1,
+      "cit_statutory": 16.0,
+      "eatr": 14.59,
+      "ict_specialists": 5.7,
+      "tertiary_education": 49.9,
+      "unemployment": 6.9,
+      "gdp_pc_pps": 87.0,
+      "population": 2887592.0,
+      "birth_rate": 17.47,
+      "enterprise_density": 128.65,
+      "digital_skills": 57.84,
+      "digital_intensity_sme": 66.27
+    },
+    "flags": {}
+  },
+  {
+    "geo": "LU",
+    "name": "Luksemburg",
+    "values": {
+      "labour_cost_it": 63.1,
+      "labour_cost_total": 56.8,
+      "tax_wedge": 33.7,
+      "cit_statutory": 23.87,
+      "eatr": 22.54,
+      "ict_specialists": 8.7,
+      "tertiary_education": 55.7,
+      "unemployment": 6.5,
+      "gdp_pc_pps": 242.0,
+      "population": 690959.0,
+      "birth_rate": 8.46,
+      "enterprise_density": 74.01,
+      "digital_skills": 65.31,
+      "digital_intensity_sme": 70.27
+    },
+    "flags": {
+      "gdp_pc_pps": "p"
+    }
+  },
+  {
+    "geo": "MT",
+    "name": "Malta",
+    "values": {
+      "labour_cost_it": 24.2,
+      "labour_cost_total": 19.0,
+      "tax_wedge": 26.5,
+      "cit_statutory": 35.0,
+      "eatr": 28.8,
+      "ict_specialists": 4.8,
+      "tertiary_education": 37.9,
+      "unemployment": 2.9,
+      "gdp_pc_pps": 108.0,
+      "population": 588254.0,
+      "birth_rate": 14.39,
+      "enterprise_density": 105.59,
+      "digital_skills": 69.26,
+      "digital_intensity_sme": 81.28
+    },
+    "flags": {}
+  },
+  {
+    "geo": "NL",
+    "name": "Holandia",
+    "values": {
+      "labour_cost_it": null,
+      "labour_cost_total": 47.9,
+      "tax_wedge": 34.4,
+      "cit_statutory": 25.8,
+      "eatr": 24.47,
+      "ict_specialists": 7.2,
+      "tertiary_education": 46.1,
+      "unemployment": 3.9,
+      "gdp_pc_pps": 131.0,
+      "population": 18130208.0,
+      "birth_rate": 8.16,
+      "enterprise_density": 135.11,
+      "digital_skills": 85.38,
+      "digital_intensity_sme": 80.83
+    },
+    "flags": {}
+  },
+  {
+    "geo": "PL",
+    "name": "Polska",
+    "values": {
+      "labour_cost_it": 29.3,
+      "labour_cost_total": 19.1,
+      "tax_wedge": 39.1,
+      "cit_statutory": 19.0,
+      "eatr": 15.0,
+      "ict_specialists": 4.5,
+      "tertiary_education": 40.0,
+      "unemployment": 3.1,
+      "gdp_pc_pps": 80.0,
+      "population": 36332765.0,
+      "birth_rate": 11.24,
+      "enterprise_density": 77.04,
+      "digital_skills": 61.58,
+      "digital_intensity_sme": 68.95
+    },
+    "flags": {}
+  },
+  {
+    "geo": "PT",
+    "name": "Portugalia",
+    "values": {
+      "labour_cost_it": 28.2,
+      "labour_cost_total": 19.4,
+      "tax_wedge": 32.5,
+      "cit_statutory": 30.5,
+      "eatr": 27.53,
+      "ict_specialists": 5.4,
+      "tertiary_education": 32.7,
+      "unemployment": 6.0,
+      "gdp_pc_pps": 82.0,
+      "population": 11424031.0,
+      "birth_rate": 16.08,
+      "enterprise_density": 131.28,
+      "digital_skills": 62.31,
+      "digital_intensity_sme": 74.26
+    },
+    "flags": {
+      "gdp_pc_pps": "p"
+    }
+  },
+  {
+    "geo": "RO",
+    "name": "Rumunia",
+    "values": {
+      "labour_cost_it": 26.0,
+      "labour_cost_total": 13.6,
+      "tax_wedge": 42.8,
+      "cit_statutory": 16.0,
+      "eatr": 14.41,
+      "ict_specialists": 2.7,
+      "tertiary_education": 19.5,
+      "unemployment": 6.1,
+      "gdp_pc_pps": 79.0,
+      "population": 19041322.0,
+      "birth_rate": 11.6,
+      "enterprise_density": 54.05,
+      "digital_skills": 33.36,
+      "digital_intensity_sme": 69.1
+    },
+    "flags": {
+      "ict_specialists": "e",
+      "gdp_pc_pps": "p",
+      "population": "e"
+    }
+  },
+  {
+    "geo": "SK",
+    "name": "Słowacja",
+    "values": {
+      "labour_cost_it": 30.8,
+      "labour_cost_total": 19.8,
+      "tax_wedge": 43.6,
+      "cit_statutory": 24.0,
+      "eatr": 22.09,
+      "ict_specialists": 4.4,
+      "tertiary_education": 29.8,
+      "unemployment": 5.4,
+      "gdp_pc_pps": 75.0,
+      "population": 5409407.0,
+      "birth_rate": 10.91,
+      "enterprise_density": 125.73,
+      "digital_skills": 60.31,
+      "digital_intensity_sme": 62.9
+    },
+    "flags": {
+      "ict_specialists": "e"
+    }
+  },
+  {
+    "geo": "SI",
+    "name": "Słowenia",
+    "values": {
+      "labour_cost_it": 38.3,
+      "labour_cost_total": 29.7,
+      "tax_wedge": 44.4,
+      "cit_statutory": 22.0,
+      "eatr": 20.13,
+      "ict_specialists": 4.5,
+      "tertiary_education": 35.1,
+      "unemployment": 3.9,
+      "gdp_pc_pps": 91.0,
+      "population": 2135107.0,
+      "birth_rate": 9.97,
+      "enterprise_density": 97.96,
+      "digital_skills": 59.9,
+      "digital_intensity_sme": 67.63
+    },
+    "flags": {}
+  },
+  {
+    "geo": "ES",
+    "name": "Hiszpania",
+    "values": {
+      "labour_cost_it": 34.8,
+      "labour_cost_total": 26.4,
+      "tax_wedge": 37.1,
+      "cit_statutory": 25.0,
+      "eatr": 23.3,
+      "ict_specialists": 4.8,
+      "tertiary_education": 42.4,
+      "unemployment": 10.5,
+      "gdp_pc_pps": 93.0,
+      "population": 49590099.0,
+      "birth_rate": 9.42,
+      "enterprise_density": 73.07,
+      "digital_skills": 70.99,
+      "digital_intensity_sme": 74.15
+    },
+    "flags": {
+      "ict_specialists": "d",
+      "unemployment": "d",
+      "gdp_pc_pps": "p",
+      "population": "p"
+    }
+  },
+  {
+    "geo": "SE",
+    "name": "Szwecja",
+    "values": {
+      "labour_cost_it": 62.5,
+      "labour_cost_total": 43.1,
+      "tax_wedge": 39.0,
+      "cit_statutory": 20.6,
+      "eatr": 19.55,
+      "ict_specialists": 8.9,
+      "tertiary_education": 50.8,
+      "unemployment": 8.8,
+      "gdp_pc_pps": 111.0,
+      "population": 10605529.0,
+      "birth_rate": 9.03,
+      "enterprise_density": 82.82,
+      "digital_skills": 65.64,
+      "digital_intensity_sme": 86.56
+    },
+    "flags": {
+      "digital_intensity_sme": "b"
+    }
+  }
+]

@@ -6,7 +6,7 @@
     "direction": "min",
     "group": "koszty",
     "source": "Eurostat lc_lci_lev",
-    "year": null,
+    "year": 2025,
     "description": "Średni godzinowy koszt pracy w sekcji J NACE Rev. 2 (informacja i komunikacja).",
     "rankable": true
   },
@@ -17,7 +17,7 @@
     "direction": "min",
     "group": "koszty",
     "source": "Eurostat lc_lci_lev",
-    "year": null,
+    "year": 2025,
     "description": "Średni godzinowy koszt pracy w gospodarce (B–S bez O).",
     "rankable": true
   },
@@ -28,8 +28,8 @@
     "direction": "min",
     "group": "podatki",
     "source": "Eurostat earn_nt_taxwedge",
-    "year": null,
-    "description": "Podatek dochodowy i składki jako % całkowitego kosztu pracy; wariant gospodarstwa domowego opisać w SOURCES.md.",
+    "year": 2025,
+    "description": "Klin podatkowy dla nisko zarabiających: osoba samotna bez dzieci zarabiająca 67% przeciętnego wynagrodzenia; podatek dochodowy i składki pracownika oraz pracodawcy jako % całkowitego kosztu pracy.",
     "rankable": true
   },
   {
@@ -39,8 +39,8 @@
     "direction": "min",
     "group": "podatki",
     "source": "OECD Corporate Tax Statistics – statutory CIT rates",
-    "year": null,
-    "description": "Łączna nominalna stawka. Tylko informacyjnie: nie jest rzeczywistym obciążeniem firmy.",
+    "year": 2025,
+    "description": "Łączna (central + samorządowa) ustawowa stawka CIT wg OECD. Tylko informacyjnie: nie jest rzeczywistym obciążeniem firmy; w niektórych krajach obejmuje dopłaty dla największych firm (np. FR).",
     "rankable": false
   },
   {
@@ -50,8 +50,8 @@
     "direction": "min",
     "group": "podatki",
     "source": "OECD Corporate Tax Statistics – effective tax rates",
-    "year": null,
-    "description": "Modelowa efektywna stawka dla typowej inwestycji, uwzględnia podstawę opodatkowania i ulgi.",
+    "year": 2025,
+    "description": "Efektywna średnia stawka podatku (EATR) wg OECD: modelowa inwestycja złożona (composite), stałe stopy procentowe i inflacja, bez preferencyjnych reżimów. Uwzględnia podstawę opodatkowania i odpisy, ale nie ulgi dla małych firm.",
     "rankable": true
   },
   {
@@ -61,7 +61,7 @@
     "direction": "max",
     "group": "kadry",
     "source": "Eurostat isoc_sks_itspt",
-    "year": null,
+    "year": 2025,
     "description": "Udział specjalistów ICT w zatrudnieniu ogółem.",
     "rankable": true
   },
@@ -72,7 +72,7 @@
     "direction": "max",
     "group": "kadry",
     "source": "Eurostat edat_lfse_03",
-    "year": null,
+    "year": 2025,
     "description": "Udział osób z wykształceniem wyższym (ISCED 5–8) w populacji 25–64.",
     "rankable": true
   },
@@ -83,7 +83,7 @@
     "direction": "max",
     "group": "kadry",
     "source": "Eurostat une_rt_a",
-    "year": null,
+    "year": 2025,
     "description": "Dostępność osób do pracy. Kierunek max ma sens tylko jako miara podaży pracy – uzasadnić w dokumentacji.",
     "rankable": true
   },
@@ -94,8 +94,8 @@
     "direction": "max",
     "group": "rynek",
     "source": "Eurostat nama_10_pc",
-    "year": null,
-    "description": "Zamożność rynku z uwzględnieniem różnic cen.",
+    "year": 2025,
+    "description": "PKB per capita w standardzie siły nabywczej (UE27 = 100). W IE i LU zawyżony przez zyski korporacji międzynarodowych i pracowników transgranicznych.",
     "rankable": true
   },
   {
@@ -105,7 +105,7 @@
     "direction": "max",
     "group": "rynek",
     "source": "Eurostat demo_pjan",
-    "year": null,
+    "year": 2026,
     "description": "Wielkość rynku lokalnego (stan na 1 stycznia).",
     "rankable": true
   },
@@ -116,8 +116,8 @@
     "direction": "max",
     "group": "dynamika",
     "source": "Eurostat Business demography (kod tabeli do weryfikacji)",
-    "year": null,
-    "description": "Nowe przedsiębiorstwa w roku t jako % przedsiębiorstw aktywnych w roku t.",
+    "year": 2024,
+    "description": "Przedsiębiorstwa nowo powstałe w roku t jako % przedsiębiorstw aktywnych w roku t (gospodarka rynkowa B–S bez O i S94, wszystkie formy prawne).",
     "rankable": true
   },
   {
@@ -127,8 +127,8 @@
     "direction": "min",
     "group": "dynamika",
     "source": "Wyliczone: Eurostat Business demography / demo_pjan",
-    "year": null,
-    "description": "Nasycenie rynku konkurencją; wzór w docs/DOKUMENTACJA.md.",
+    "year": 2024,
+    "description": "Aktywne przedsiębiorstwa (gospodarka rynkowa B–S bez O i S94) na 1000 mieszkańców = liczba przedsiębiorstw(t) / ludność 1 stycznia(t) × 1000. Miara nasycenia rynku konkurencją; DE ma przerwę w szeregu (flaga b).",
     "rankable": true
   },
   {
@@ -138,19 +138,19 @@
     "direction": "max",
     "group": "infrastruktura",
     "source": "Eurostat isoc_sk_dskl_i21",
-    "year": null,
+    "year": 2026,
     "description": "Udział osób z co najmniej podstawowymi ogólnymi umiejętnościami cyfrowymi.",
     "rankable": true
   },
   {
-    "id": "lpi",
-    "label": "Logistics Performance Index",
-    "unit": "skala 1–5",
+    "id": "digital_intensity_sme",
+    "label": "Cyfryzacja MŚP (DII co najmniej podstawowy)",
+    "unit": "% przedsiębiorstw",
     "direction": "max",
     "group": "infrastruktura",
-    "source": "World Bank LP.LPI.OVRL.XQ (2023)",
-    "year": null,
-    "description": "Ogólna ocena jakości logistyki kraju.",
+    "source": "Eurostat isoc_e_dii",
+    "year": 2024,
+    "description": "Odsetek przedsiębiorstw 10–249 pracujących z co najmniej podstawowym Digital Intensity Index (wersja DII v4).",
     "rankable": true
   }
 ]

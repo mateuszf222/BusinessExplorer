@@ -51,3 +51,28 @@ body {
   display: block;
   width: 100%;
 }
+
+:root {
+  --map-context: #e5e7eb;
+  --map-missing: #ffffff;
+}
+
+/* Wspólny tooltip wykresów D3 (pozycjonowany względem rodzica z position: relative) */
+.tooltip {
+  position: absolute;
+  z-index: 10;
+  max-width: 280px;
+  padding: 6px 8px;
+  background: rgba(17, 24, 39, 0.92);
+  color: #ffffff;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}

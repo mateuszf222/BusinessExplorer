@@ -52,3 +52,11 @@
   font-size: 0.8rem;
   color: var(--text-muted);
 }
+
+.test-banner {
+  padding: 8px 12px;
+  border: 1px solid #b45309;
+  border-radius: 6px;
+  background: #fef3c7;
+  color: #78350f;
+}

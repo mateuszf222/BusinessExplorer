@@ -3,6 +3,13 @@
   <p class="subtitle">Doradca wyboru kraju UE dla nowej działalności gospodarczej</p>
 </header>
 
+@if (testData) {
+  <p class="test-banner" role="status">
+    Dane testowe (data/test/indicators_missing.json): usunięto PL – specjaliści ICT, DE – EATR, MT – koszt pracy IT.
+    <a href="./">Wróć do danych właściwych</a>
+  </p>
+}
+
 @if (state.loadError(); as error) {
   <p class="error" role="alert">{{ error }}</p>
 }

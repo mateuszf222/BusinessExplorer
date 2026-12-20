@@ -1,5 +1,5 @@
 h3 {
-  margin: 16px 0 4px;
+  margin: 16px 0 6px;
   font-size: 0.9rem;
 }
 
@@ -9,13 +9,109 @@ h3 {
   gap: 4px;
 }
 
+.hint {
+  margin: 4px 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+details {
+  margin-top: 10px;
+}
+
+summary {
+  cursor: pointer;
+}
+
+.row-buttons {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.countries {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-size: 0.8rem;
+}
+
+.threshold {
+  margin-bottom: 8px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.threshold-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.threshold-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.threshold-inputs input,
+.add {
+  width: 100%;
+}
+
+.icon {
+  border: none;
+  background: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.weight {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+}
+
+.weight-label {
+  grid-column: 1 / -1;
+}
+
+.weight-label small,
+.weight-value small {
+  color: var(--text-muted);
+}
+
+.weight-value {
+  min-width: 64px;
+  text-align: right;
+}
+
+.empty {
+  padding: 6px;
+  border-radius: 6px;
+  background: #fdecea;
+  color: var(--danger);
+}
+
 .rejected {
   margin: 0;
   padding-left: 16px;
+  font-size: 0.8rem;
 }
 
 .reason {
   display: block;
-  font-size: 0.8rem;
   color: var(--text-muted);
+}
+
+.link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
 }
